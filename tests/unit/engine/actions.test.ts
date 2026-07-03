@@ -374,6 +374,30 @@ describe('phantom investor (R12)', () => {
     expect(drew && drew.t === 'phantomDrew' && drew.shares).toBe(9);
   });
 
+  it('R12.1: draws once per defunct chain in a multi-way merger', () => {
+    // zenith(4) survives; sierra(3) and nomad(2) both go defunct.
+    const s0 = makeState({
+      board: {
+        '4A': 'zenith', '5A': 'zenith', '6A': 'zenith', '7A': 'zenith',
+        '4B': 'sierra', '3B': 'sierra', '2B': 'sierra',
+        '5C': 'nomad', '5D': 'nomad',
+      },
+      players: [{ hand: ['5B'], shares: { sierra: 1 } }, { shares: { nomad: 1 } }],
+      pool: ['3H', '8G'], // popped from the end: nomad draws 8G(8), sierra draws 3H(3)
+      config: { phantomInvestor: true },
+    });
+    const s1 = act(s0, { type: 'placeTile', tile: '5B' });
+    // Resolve both disposal rounds to finish the merger.
+    let s = s1;
+    while (s.phase.type === 'disposeShares') s = act(s, { type: 'disposeShares', sell: 0, trade: 0 });
+    const phantomDraws = s.events.filter((e) => e.t === 'phantomDrew');
+    expect(phantomDraws).toHaveLength(2); // one per defunct chain
+    const drawnCorps = phantomDraws.map((e) => (e.t === 'phantomDrew' ? e.corp : null));
+    expect(new Set(drawnCorps)).toEqual(new Set(['sierra', 'nomad']));
+    // Both drawn tiles are removed from the game (R12.1).
+    expect(s.removedTiles).toEqual(expect.arrayContaining(['3H', '8G']));
+  });
+
   it('is inert with 3+ players', () => {
     const s0 = makeState({
       board: { ...row('sierra', 'A', 1, 3), ...row('nomad', 'A', 5, 6) },

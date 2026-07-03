@@ -127,7 +127,8 @@ Paid per defunct corporation at merger time (R5.5) and for every active corporat
 
 ## 12. Two-player variant — Phantom Investor (R11.2, config `phantomInvestor`)
 
-- In 2-player games (Classic Mode only), at each merger draw one random tile from the pool: its **column number** (1–12… official variant uses the tile's number, e.g. tile `9F` → 9) is the number of shares a neutral "phantom investor" holds in the defunct corporation, for bonus ranking only. The phantom collects its bonus money out of the game (it never buys, trades, or scores). The drawn tile is returned/discarded per implementation choice — not specified officially (Open Items).
+- In 2-player games (Classic Mode only), at each merger a neutral "phantom investor" holds a random number of shares in the acquired corporation, for bonus ranking only. Its holding is the **column number** of a tile drawn from the pool (e.g. tile `9F` → 9 shares). The phantom collects its bonus money out of the game (it never buys, trades, or scores).
+- **R12.1 (design decision, multi-way mergers)**: the official text ("at each merger, draw a tile … shares in the company being acquired") is singular, but a multi-way merger acquires *several* companies, each with its own bonus payout. We draw **one tile per defunct corporation**, so the phantom holds an independent random position in each acquired chain and ranks separately for each chain's bonus. Drawn tiles are removed from the game (not returned to the pool).
 
 ## 13. Rule config summary (engine `RulesConfig`)
 
@@ -152,7 +153,7 @@ The 2016 fork (10×10 board, 24 shares, safe at 10, end at 38, rescaled brackets
 1. ~~**Tycoon tertiary bonus values**~~ — RESOLVED 2026-07-02: extracted from the current publisher's rulebook chart (p.10). Primary = 10× price, tertiary = 5× price, secondary is an irregular lookup column (see `src/engine/price-table.ts`). Tie handling: primary tie splits primary+secondary (rounded up to $100), next holder drops to tertiary; secondary tie splits secondary+tertiary; tertiary tie splits tertiary; exactly two holders → tertiary ignored; sole holder → primary+tertiary.
 2. **2-for-1 trade with insufficient survivor supply** — no explicit official ruling found; our house rule: trades allowed up to remaining supply, leftovers must be held/sold.
 3. **Money tie at game end** — no official tiebreaker found; our rule: shared victory (tied rank).
-4. **Phantom Investor tile handling after draw** — return to pool vs remove is unspecified; our rule: removed from the game.
+4. ~~**Phantom Investor tile handling after draw**~~ — RESOLVED: tiles are removed from the game, and one tile is drawn per defunct corporation in multi-way mergers (see R12.1). Locked by test `phantom investor draws once per defunct chain`.
 5. **Tile exhaustion stall** — HOUSE RULE: if the pool and every hand are empty and no end condition has been declared, the physical game would stall; the engine auto-ends the game with normal final scoring at that point.
 
 ## IP notes

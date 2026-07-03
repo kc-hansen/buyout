@@ -79,11 +79,12 @@ export function legalActions(state: GameState): LegalSummary {
       const survivor = merger.survivor!;
       const shares = state.players[player]!.shares[corp];
       const price = sharePrice(corp, merger.preSizes[corp]!);
-      const maxTrade = Math.min(2 * state.bank[survivor], shares - (shares % 2) /* even ceiling */);
+      // Largest even number of shares we could trade, capped by survivor supply.
+      const maxTrade = Math.min(2 * state.bank[survivor], shares - (shares % 2));
       return {
         phase: phase.type,
         player,
-        disposal: { corp, shares, price, maxTrade: maxTrade - (maxTrade % 2), survivor },
+        disposal: { corp, shares, price, maxTrade, survivor },
       };
     }
     case 'buyAndEnd': {
