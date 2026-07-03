@@ -5,7 +5,7 @@
 
 ## Current task
 
-Concept phase complete (research + core decisions). Next: scaffold the monorepo and begin Milestone 1 (rules engine + tests).
+Milestones 1 and 2 COMPLETE. Playable game (vs bots + hot-seat) built, tested, and verified in-browser. Next available work: Milestone 3 (online multiplayer) or Milestone 4 (MCTS AI, more polish).
 
 ## Decisions made (2026-07-02)
 
@@ -19,10 +19,19 @@ Concept phase complete (research + core decisions). Next: scaffold the monorepo 
 ## Milestones
 
 - [x] M0: Deep research (rules 3-0 verified against 4 official rulebooks; implementations; IP) + core decisions
-- [ ] M1: Rules spec → engine with full test suite (every rule ID R1.1–R11.2 tested)
-- [ ] M2: Playable vs bots / hot-seat in browser, deployed to GitHub Pages
-- [ ] M3: Online multiplayer (transport decision + lobby + reconnection)
-- [ ] M4: Stronger AI, Tycoon Mode, polish
+- [x] M1: Rules engine + full test suite — 90 tests, engine coverage 97.8%/94.5%, all rule IDs referenced, randomized fuzz harness
+- [x] M2: Playable vs bots + hot-seat, animated Vite client, CI + GitHub Pages deploy workflows. Verified in-browser end-to-end (full games, mergers, scoring, 0 console errors)
+- [ ] M3: Online multiplayer (transport decision + lobby + reconnection) — engine is already transport-agnostic
+- [ ] M4: Stronger AI (MCTS), more polish
+
+## Build state (2026-07-02)
+
+- Monorepo: `src/engine` (pure rules), `src/bots` (heuristic AI), `src/client` (Vite UI). Root scripts: `dev`, `test`, `coverage`, `typecheck`, `build`.
+- Tycoon Mode bonus values resolved and implemented (see price-table.ts). Tycoon toggle live in setup UI.
+- Client build ~14.6 KB gzipped JS. localStorage autosave/resume. Preview launch config: `.claude/launch.json` (port 5199).
+- CI: `.github/workflows/ci.yml` (typecheck + coverage + build), `deploy.yml` (Pages). NOTE: GitHub Pages must be enabled in repo settings (Source = GitHub Actions) for deploy to publish.
+- Game front-page doc: `BUYOUT.md` (root README.md is the studio template — left intact with a pointer comment).
+- Nothing committed to `main`; all work on branch `claude/serene-chaum-78ab27` (worktree). Not yet pushed / no PR opened.
 
 ## Files written this session
 

@@ -17,7 +17,7 @@ import {
   type GameState,
   type TileId,
 } from '@buyout/engine';
-import { corpPicker, disposalDialog, passScreen, resultsDialog } from './dialogs.ts';
+import { closeDecisionDialogs, corpPicker, disposalDialog, passScreen, resultsDialog } from './dialogs.ts';
 import { money, type GameController } from './game.ts';
 
 export class GameScreen {
@@ -396,7 +396,23 @@ export class GameScreen {
   // Human decision prompts (modals)
   // -------------------------------------------------------------------------
 
+  private static readonly DECISION_PHASES = new Set([
+    'chooseCorporation',
+    'chooseSurvivor',
+    'chooseDefunctNext',
+    'disposeShares',
+  ]);
+
   private maybePrompt(state: GameState): void {
+    // A decision modal should exist only while a human owes exactly that
+    // decision. Any other state (bot acting, resolved, game over) clears it.
+    const needsDecision =
+      !this.ctrl.actorIsBot && GameScreen.DECISION_PHASES.has(state.phase.type);
+    if (!needsDecision) {
+      closeDecisionDialogs();
+      if (this.dialogOpenFor >= 0) this.dialogOpenFor = -1;
+    }
+
     if (this.ctrl.actorIsBot || state.phase.type === 'gameOver') {
       if (state.phase.type === 'gameOver' && state.results && this.dialogOpenFor !== -99) {
         this.dialogOpenFor = -99;

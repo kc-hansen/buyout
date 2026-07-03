@@ -5,15 +5,22 @@
 import { corpInfo, sharePrice, type CorpId, type GameResult } from '@buyout/engine';
 import { money } from './game.ts';
 
-function overlay(): HTMLDivElement {
+function overlay(kind: 'decision' | 'other' = 'other'): HTMLDivElement {
   const el = document.createElement('div');
   el.className = 'overlay';
+  if (kind === 'decision') el.dataset.decision = '1';
   document.body.appendChild(el);
   return el;
 }
 
 export function closeAllDialogs(): void {
   document.querySelectorAll('.overlay').forEach((el) => el.remove());
+}
+
+/** Remove only in-flight decision modals (founding, merger, disposal) — not
+ *  the results screen or the hot-seat pass gate. */
+export function closeDecisionDialogs(): void {
+  document.querySelectorAll('.overlay[data-decision]').forEach((el) => el.remove());
 }
 
 /** Pick a corporation from a set of cards (founding, survivor, defunct order). */
@@ -24,7 +31,7 @@ export function corpPicker(
   sizeFor: (corp: CorpId) => number,
   onPick: (corp: CorpId) => void,
 ): void {
-  const root = overlay();
+  const root = overlay('decision');
   const cards = corps
     .map((id) => {
       const info = corpInfo(id);
@@ -64,7 +71,7 @@ export function disposalDialog(
   info: DisposalInfo,
   onConfirm: (sell: number, trade: number) => void,
 ): void {
-  const root = overlay();
+  const root = overlay('decision');
   const corp = corpInfo(info.corp);
   const survivor = corpInfo(info.survivor);
   let sell = 0;

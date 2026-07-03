@@ -1,3 +1,5 @@
+<!-- 🎲 This repository is building **Buyout!**, a web board game. Play it / dev docs: see [BUYOUT.md](BUYOUT.md). The template docs below describe the studio scaffolding used to build it. -->
+
 <p align="center">
   <h1 align="center">Claude Code Game Studios</h1>
   <p align="center">

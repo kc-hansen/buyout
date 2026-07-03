@@ -14,7 +14,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "coverage": "vitest run --coverage",
-    "typecheck": "tsc -b src/engine src/bots src/client",
+    "typecheck": "tsc --noEmit",
     "dev": "npm run dev --workspace=@buyout/client",
     "build": "npm run build --workspace=@buyout/client",
     "preview": "npm run preview --workspace=@buyout/client"
