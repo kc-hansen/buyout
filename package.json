@@ -1,0 +1,31 @@
+{
+  "name": "buyout",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Buyout! — an original web board game of corporate mergers and stock tycoons, playable vs AI bots or friends. Inspired by the classic 1964 tile-and-stock merger game genre.",
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "src/engine",
+    "src/bots",
+    "src/client"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "coverage": "vitest run --coverage",
+    "typecheck": "tsc -b src/engine src/bots src/client",
+    "dev": "npm run dev --workspace=@buyout/client",
+    "build": "npm run build --workspace=@buyout/client",
+    "preview": "npm run preview --workspace=@buyout/client"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^3.2.4",
+    "typescript": "^5.8.3",
+    "vite": "^7.0.0",
+    "vitest": "^3.2.4"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

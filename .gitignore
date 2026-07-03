@@ -142,3 +142,8 @@ $RECYCLE.BIN/
 *.msm
 *.msp
 *.lnk
+
+# === Node / build ===
+node_modules/
+src/client/dist/
+coverage/

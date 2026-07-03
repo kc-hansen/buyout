@@ -5,14 +5,16 @@ Each agent owns a specific domain, enforcing separation of concerns and quality.
 
 ## Technology Stack
 
-- **Engine**: [CHOOSE: Godot 4 / Unity / Unreal Engine 5]
-- **Language**: [CHOOSE: GDScript / C# / C++ / Blueprint]
+- **Engine**: None — custom TypeScript web application (turn-based board game, DOM-rendered)
+- **Language**: TypeScript (strict)
 - **Version Control**: Git with trunk-based development
-- **Build System**: [SPECIFY after choosing engine]
-- **Asset Pipeline**: [SPECIFY after choosing engine]
+- **Build System**: Vite + npm workspaces monorepo; Vitest for tests
+- **Asset Pipeline**: Static assets in `src/client/` (no engine import pipeline)
 
-> **Note**: Engine-specialist agents exist for Godot, Unity, and Unreal with
-> dedicated sub-specialists. Use the set matching your engine.
+> **Project**: *Buyout!* — an original web implementation of the classic 1964
+> tile-and-stock merger game genre. Rules source of truth:
+> `docs/research/rules-reference.md`. The Godot/Unity/Unreal specialist agents
+> do not apply; see technical-preferences.md for subsystem → agent routing.
 
 ## Project Structure
 
@@ -20,7 +22,7 @@ Each agent owns a specific domain, enforcing separation of concerns and quality.
 
 ## Engine Version Reference
 
-@docs/engine-reference/godot/VERSION.md
+@docs/engine-reference/web/VERSION.md
 
 ## Technical Preferences
 

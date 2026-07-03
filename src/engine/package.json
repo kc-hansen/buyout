@@ -1,0 +1,11 @@
+{
+  "name": "@buyout/engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Pure deterministic rules engine for Buyout! — no I/O, no dependencies.",
+  "main": "./index.ts",
+  "exports": {
+    ".": "./index.ts"
+  }
+}
