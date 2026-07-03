@@ -556,6 +556,16 @@ function doBuyAndEnd(
   }
 
   drawTiles(state, state.current);
+
+  // House rule (rules-reference Open Items): if every tile has been drawn and
+  // played, no further board change is possible — auto-end instead of stalling.
+  const tilesExhausted =
+    state.pool.length === 0 && state.players.every((p) => p.hand.length === 0);
+  if (tilesExhausted) {
+    finishGame(state);
+    return;
+  }
+
   state.current = (state.current + 1) % state.players.length;
   state.turn++;
   pushEvent(state, { t: 'turnStarted', player: state.current, turn: state.turn });

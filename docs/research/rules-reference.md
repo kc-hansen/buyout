@@ -149,10 +149,11 @@ The 2016 fork (10×10 board, 24 shares, safe at 10, end at 38, rescaled brackets
 
 ## Open items
 
-1. **Tycoon tertiary bonus values** — read from the Renegade rulebook chart before implementing `tycoon` mode (R9.8).
-2. **2-for-1 trade with insufficient survivor supply** — no explicit official ruling found; our default: trades allowed up to remaining supply, leftovers must be held/sold. Document as a house ruling.
-3. **Money tie at game end** — no official tiebreaker found; default: shared victory.
-4. **Phantom Investor tile handling after draw** — return to pool vs remove; default: remove from game.
+1. ~~**Tycoon tertiary bonus values**~~ — RESOLVED 2026-07-02: extracted from the current publisher's rulebook chart (p.10). Primary = 10× price, tertiary = 5× price, secondary is an irregular lookup column (see `src/engine/price-table.ts`). Tie handling: primary tie splits primary+secondary (rounded up to $100), next holder drops to tertiary; secondary tie splits secondary+tertiary; tertiary tie splits tertiary; exactly two holders → tertiary ignored; sole holder → primary+tertiary.
+2. **2-for-1 trade with insufficient survivor supply** — no explicit official ruling found; our house rule: trades allowed up to remaining supply, leftovers must be held/sold.
+3. **Money tie at game end** — no official tiebreaker found; our rule: shared victory (tied rank).
+4. **Phantom Investor tile handling after draw** — return to pool vs remove is unspecified; our rule: removed from the game.
+5. **Tile exhaustion stall** — HOUSE RULE: if the pool and every hand are empty and no end condition has been declared, the physical game would stall; the engine auto-ends the game with normal final scoring at that point.
 
 ## IP notes
 
